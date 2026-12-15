@@ -326,7 +326,7 @@
 
   /* ---- portfolio additions ---- */
   #main>nav .md\:flex{display:none;}
-  @media(min-width:1280px){#main>nav .md\:flex{display:flex;gap:1.25rem;font-size:.75rem;}}
+  @media(min-width:1280px){#main>nav .md\:flex{display:flex;gap:.9rem;font-size:.66rem;}}
   @media(min-width:768px) and (max-width:1279px){#mobile-menu-btn{display:block!important;}#mobile-menu:not(.hidden){display:flex!important;}}
   #main section[id],#main header[id]{scroll-margin-top:72px;}
   .hero-avatar{width:168px;height:168px;margin:0 auto 1.5rem;border-radius:50%;padding:4px;background:conic-gradient(#00ffcc,#ff00ff,#00ff66,#00ffcc);box-shadow:0 0 38px rgba(0,255,204,.45);}
@@ -409,6 +409,7 @@
 <a href="#projects" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> PROJECTS</a>
 <a href="#journey" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> JOURNEY</a>
 <a href="#lab" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> CYBER LAB</a>
+<a href="#ctf" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> HACK ME</a>
 <a href="#goals" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> GOALS</a>
 <a href="#terminal" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> TERMINAL</a>
 <a href="#contact" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> CONTACT</a>
@@ -425,6 +426,7 @@
 <a href="#projects" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> PROJECTS</a>
 <a href="#journey" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> JOURNEY</a>
 <a href="#lab" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> CYBER LAB</a>
+<a href="#ctf" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> HACK ME</a>
 <a href="#goals" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> GOALS</a>
 <a href="#terminal" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> TERMINAL</a>
 <a href="#contact" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> CONTACT</a>
@@ -550,6 +552,26 @@
       <div class="pf-card"><i class="fa-solid fa-key text-2xl text-neonCyan"></i><h3 class="font-orbitron">Password Analyzer</h3><p>A rough strength estimate. Don't enter a real password.</p><input id="lab-pass" class="lab-in" type="text" autocomplete="off" placeholder="type a test password" aria-label="Test password"><div class="lab-meter"><i id="lab-bar"></i></div><div id="lab-pass-out" class="lab-out">waiting for input...</div></div>
       <div class="pf-card"><i class="fa-solid fa-fingerprint text-2xl text-neonPink"></i><h3 class="font-orbitron">SHA-256 Hasher</h3><p>Change one letter and watch the whole hash change.</p><input id="lab-hash" class="lab-in" type="text" autocomplete="off" placeholder="text to hash" aria-label="Text to hash"><div id="lab-hash-out" class="lab-out">waiting for input...</div></div>
       <div class="pf-card"><i class="fa-solid fa-lock text-2xl text-neonGreen"></i><h3 class="font-orbitron">Caesar Cipher</h3><p>One of the oldest ciphers. Drag to change the shift.</p><input id="lab-caesar" class="lab-in" type="text" autocomplete="off" value="hello vyom" aria-label="Text to encrypt"><input id="lab-shift" class="lab-range" type="range" min="1" max="25" value="3" aria-label="Shift"><div id="lab-caesar-out" class="lab-out"></div></div>
+    </div>
+  </section>
+
+<section id="ctf" class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-flag text-neonCyan"></i> HACK_ME</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div>
+    <div class="pf-card" style="max-width:640px;margin:0 auto">
+      <small id="ctf-level" style="letter-spacing:.16em"></small>
+      <div class="lab-meter"><i id="ctf-bar" style="background:linear-gradient(90deg,#00ffcc,#ff00ff)"></i></div>
+      <h3 id="ctf-title" class="font-orbitron"></h3>
+      <p id="ctf-text"></p>
+      <div id="ctf-code" class="lab-out" style="font-size:1rem;min-height:0"></div>
+      <form id="ctf-form">
+        <input id="ctf-in" class="lab-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="enter the flag" aria-label="Your answer">
+        <div class="flex justify-center gap-3 mt-4">
+          <button class="px-6 py-2 rounded-lg bg-neonCyan text-cyberDark font-orbitron font-bold text-xs">SUBMIT</button>
+          <button id="ctf-hint" type="button" class="px-6 py-2 rounded-lg border border-neonPink text-neonPink font-orbitron text-xs">HINT</button>
+        </div>
+      </form>
+      <div id="ctf-msg" class="lab-out" aria-live="polite"></div>
+      <button id="ctf-reset" type="button" class="mt-4 px-6 py-2 rounded-lg border border-neonCyan text-neonCyan font-orbitron text-xs" style="display:none">PLAY AGAIN</button>
     </div>
   </section>
 
@@ -1249,6 +1271,47 @@ if('IntersectionObserver' in window){
   const c=()=>{const k=+$('lab-shift').value;
     $('lab-caesar-out').textContent='shift '+k+' → '+$('lab-caesar').value.replace(/[a-z]/gi,ch=>{const b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+k)%26+b);});};
   $('lab-caesar').addEventListener('input',c); $('lab-shift').addEventListener('input',c); c();
+})();
+
+// ===== Hack Me: mini CTF =====
+(function(){
+  const $=id=>document.getElementById(id);
+  const L=[
+    {t:'Encoded message',p:'I intercepted this string. Decode it.',c:'c2hhZG93',a:'shadow',h:'It is Base64. Search for an online Base64 decoder.'},
+    {t:'Caesar’s secret',p:'This word was shifted 3 letters forward. What was it?',c:'iluhzdoo',a:'firewall',h:'Move every letter 3 back: i → f. The Cyber Lab can help (try shift 23).'},
+    {t:'Open port',p:'Nmap found port 22 open. Which service usually runs there?',c:'22/tcp  open  ???',a:'ssh',h:'You use it to log in to a remote Linux machine securely.'},
+    {t:'Machine language',p:'Final lock. Read the binary to get root.',c:'01110110 01111001 01101111 01101101',a:'vyom',h:'Each block of 8 bits is one ASCII letter. You already know this name.'}
+  ];
+  let i=0,start=0,timer;
+  function show(){
+    const done=i===L.length;
+    $('ctf-bar').style.width=(i/L.length*100)+'%';
+    $('ctf-form').style.display=done?'none':'';
+    $('ctf-code').style.display=done?'none':'';
+    $('ctf-reset').style.display=done?'inline-block':'none';
+    $('ctf-in').value=''; 
+    if(done){
+      $('ctf-level').textContent='ALL FLAGS CAPTURED';
+      $('ctf-title').textContent='ACCESS GRANTED';
+      $('ctf-text').textContent='You hacked my portfolio in '+Math.max(1,Math.round((Date.now()-start)/1000))+' seconds. Connect with me on LinkedIn and tell me your time.';
+      $('ctf-msg').textContent='root@vrs-sec:~# respect++';
+      grantRoot(); return;
+    }
+    $('ctf-level').textContent='LEVEL '+(i+1)+' / '+L.length;
+    $('ctf-title').textContent=L[i].t; $('ctf-text').textContent=L[i].p; $('ctf-code').textContent=L[i].c;
+  }
+  $('ctf-in').addEventListener('input',()=>{ if(!start) start=Date.now(); });
+  $('ctf-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=$('ctf-in').value.trim().toLowerCase();
+    if(!v) return;
+    if(v===L[i].a){ i++; $('ctf-msg').textContent='flag accepted.'; show(); }
+    else { $('ctf-msg').textContent='access denied. try again.'; triggerGlitch(); }
+  });
+  $('ctf-hint').addEventListener('click',()=>$('ctf-msg').textContent='hint: '+L[i].h);
+  $('ctf-reset').addEventListener('click',()=>{ i=0;start=0;$('ctf-msg').textContent='system reset. good luck.';show(); });
+  $('ctf-msg').textContent='4 levels. no experience needed.';
+  show();
 })();
 </script>
 </body>
