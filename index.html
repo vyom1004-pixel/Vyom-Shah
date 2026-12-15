@@ -326,7 +326,7 @@
 
   /* ---- portfolio additions ---- */
   #main>nav .md\:flex{display:none;}
-  @media(min-width:1280px){#main>nav .md\:flex{display:flex;gap:.9rem;font-size:.66rem;}}
+  @media(min-width:1280px){#main>nav .md\:flex{display:flex;gap:.65rem;font-size:.6rem;}}
   @media(min-width:768px) and (max-width:1279px){#mobile-menu-btn{display:block!important;}#mobile-menu:not(.hidden){display:flex!important;}}
   #main section[id],#main header[id]{scroll-margin-top:72px;}
   .hero-avatar{width:168px;height:168px;margin:0 auto 1.5rem;border-radius:50%;padding:4px;background:conic-gradient(#00ffcc,#ff00ff,#00ff66,#00ffcc);box-shadow:0 0 38px rgba(0,255,204,.45);}
@@ -351,6 +351,98 @@
   .lab-meter{height:6px;border-radius:9px;background:#111;margin-top:.8rem;overflow:hidden;}
   .lab-meter i{display:block;height:100%;width:0;transition:width .3s,background .3s;}
   .lab-range{width:100%;margin-top:.8rem;accent-color:#ff00ff;}
+
+  /* ---- silicon mode ---- */
+  #si-open{display:flex;align-items:center;gap:.7rem;margin:1.25rem auto 0;padding:.95rem 1.6rem;border-radius:999px;border:1px solid #00ff66;background:rgba(0,255,102,.08);color:#00ff66;font:700 .75rem 'Orbitron',sans-serif;letter-spacing:.14em;animation:siPulse 2.2s infinite;}
+  @keyframes siPulse{50%{box-shadow:0 0 34px rgba(0,255,102,.55);}}
+  #silicon{position:fixed;inset:0;z-index:10010;display:none;background:radial-gradient(circle at 50% 40%,#062018,#020504 70%);color:#8fffc1;overflow-y:auto;}
+  #silicon.on{display:block;}
+  .si-wrap{min-height:100%;box-sizing:border-box;display:grid;gap:18px;padding:58px 16px 24px;align-content:center;justify-items:center;}
+  #si-svg{width:min(94vw,56vh,600px);height:auto;touch-action:manipulation;}
+  .si-side{width:min(94vw,420px);}
+  @media(min-width:1000px){.si-wrap{grid-template-columns:auto 390px;justify-content:center;align-items:center;gap:48px;}#si-svg{width:min(52vw,86vh,680px);}.si-side{width:390px;}}
+  #si-close{position:fixed;top:12px;right:12px;z-index:2;padding:.65rem 1rem;border:1px solid #ff00ff;border-radius:9px;background:#08040a;color:#ff70ff;font:700 .65rem 'Orbitron',sans-serif;letter-spacing:.1em;}
+  .si-trace{fill:none;stroke:#0d4a32;stroke-width:4;stroke-linejoin:round;}
+  .si-live{fill:none;stroke:#00ff66;stroke-width:4;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .75s ease;filter:drop-shadow(0 0 5px #00ff66);}
+  .si-live.on{stroke-dashoffset:0;}
+  .si-block{outline:none;}
+  .si-block rect{fill:#04100b;stroke:#17704c;stroke-width:2;transition:fill .4s .5s,stroke .4s .5s,filter .4s .5s;}
+  .si-block text{font-family:'Orbitron',sans-serif;text-anchor:middle;fill:#3f8d6b;transition:fill .4s .5s;pointer-events:none;}
+  .si-block:hover rect,.si-block:focus-visible rect{stroke:#00ffcc;}
+  .si-block.on rect{fill:#062a1b;stroke:#00ff66;filter:drop-shadow(0 0 9px rgba(0,255,102,.75));}
+  .si-block.on text{fill:#eafff3;}
+  .si-block.sel rect{stroke:#ff00ff;filter:drop-shadow(0 0 12px rgba(255,0,255,.85));}
+  #si-core rect{stroke:#00ffcc;fill:#03140f;}
+  #si-core.full rect{animation:siCore 1.2s infinite;}
+  @keyframes siCore{50%{fill:#0a5a3a;stroke:#ff00ff;}}
+  .si-panel{border:1px solid rgba(0,255,102,.4);border-radius:14px;background:rgba(2,10,7,.88);padding:18px;text-align:center;}
+  .si-panel small{font:600 .62rem 'Orbitron',sans-serif;letter-spacing:.18em;color:#ff70ff;}
+  .si-panel h3{font-size:1.15rem;color:#fff;margin:.5rem 0;}
+  .si-panel p{font-size:.85rem;line-height:1.6;color:#b7d8c8;min-height:4.1em;}
+  #si-scope{width:100%;height:105px;display:block;margin-top:12px;border-radius:9px;background:#010604;border:1px solid #0d4a32;}
+  #si-bits{font-size:.62rem;letter-spacing:.08em;color:#4fa47e;margin-top:6px;min-height:1.2em;}
+  #si-go{margin-top:12px;padding:.7rem 1.2rem;border-radius:9px;background:#00ff66;color:#02150b;font:700 .68rem 'Orbitron',sans-serif;letter-spacing:.1em;}
+  @media(prefers-reduced-motion:reduce){.si-live,.si-block rect,.si-block text{transition:none}#si-open,#si-core.full rect{animation:none}}
+
+  /* ---- modes showcase ---- */
+  #modes{overflow-x:clip;}
+  .md-grid{display:grid;gap:18px;grid-template-columns:1fr;}
+  @media(min-width:768px){.md-grid{grid-template-columns:1fr 1fr;}.md-card.main{grid-column:1/-1;}}
+  .md-card{--c:#00ffcc;position:relative;display:block;width:100%;padding:28px 20px;border-radius:20px;border:1px solid var(--c);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--c) 17%,transparent),transparent 70%),rgba(4,9,9,.93);text-align:center;transition:transform .25s,box-shadow .25s;box-shadow:0 0 22px color-mix(in srgb,var(--c) 25%,transparent);}
+  .md-card:hover,.md-card:focus-visible{transform:translateY(-5px);box-shadow:0 0 50px color-mix(in srgb,var(--c) 55%,transparent);outline:none;}
+  .md-card i{font-size:2.3rem;color:var(--c);filter:drop-shadow(0 0 12px var(--c));}
+  .md-card b{display:block;margin:12px 0 6px;font:800 1.1rem 'Orbitron',sans-serif;color:#fff;letter-spacing:.1em;}
+  .md-card span{display:block;font-size:.82rem;color:#b7c9c4;line-height:1.55;}
+  .md-card em{display:inline-block;margin-top:16px;padding:.65rem 1.25rem;border-radius:999px;background:var(--c);color:#020504;font:700 .65rem 'Orbitron',sans-serif;font-style:normal;letter-spacing:.12em;}
+  .md-card.main{--c:#00ff66;padding:46px 22px;animation:mdMain 2.6s infinite;}
+  .md-card.main i{font-size:4rem;}
+  .md-card.main b{font-size:clamp(1.4rem,4vw,2.2rem);}
+  @keyframes mdMain{50%{box-shadow:0 0 60px rgba(0,255,102,.6),inset 0 0 40px rgba(0,255,102,.12);}}
+  .md-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:700 .55rem 'Orbitron',sans-serif;letter-spacing:.2em;color:#ff70ff;white-space:nowrap;}
+  #md-fab{position:fixed;right:16px;bottom:18px;z-index:45;display:flex;align-items:center;gap:.55rem;padding:.8rem 1.1rem;border-radius:999px;border:1px solid #00ff66;background:#03120a;color:#00ff66;font:700 .65rem 'Orbitron',sans-serif;letter-spacing:.12em;box-shadow:0 0 25px rgba(0,255,102,.45);}
+  #main.hidden #md-fab{display:none;}
+  .md-screen{position:fixed;inset:0;z-index:10010;display:none;overflow-y:auto;background:radial-gradient(circle at 50% 40%,#06151c,#020305 70%);}
+  .md-screen.on{display:block;}
+  .md-x{position:fixed;top:12px;right:12px;z-index:2;padding:.65rem 1rem;border:1px solid #ff00ff;border-radius:9px;background:#08040a;color:#ff70ff;font:700 .65rem 'Orbitron',sans-serif;letter-spacing:.1em;}
+  #radar-svg{width:min(92vw,56vh,560px);height:auto;touch-action:manipulation;}
+  @media(min-width:1000px){#radar-svg{width:min(48vw,84vh,620px);}}
+  #radar-sweep{transform-origin:300px 300px;animation:radarSpin 4s linear infinite;}
+  @keyframes radarSpin{to{transform:rotate(360deg)}}
+  .blip{outline:none;}
+  .blip circle.dot{fill:#ff00ff;filter:drop-shadow(0 0 8px #ff00ff);animation:blipP 1.6s infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes blipP{50%{transform:scale(1.45);opacity:.6}}
+  .blip.on circle.dot{fill:#00ff66;filter:drop-shadow(0 0 8px #00ff66);animation:none;}
+  .blip text{font:700 13px 'Orbitron',sans-serif;fill:#eafff3;text-anchor:middle;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .blip.on text{opacity:1;}
+  .osi{width:min(92vw,470px);display:flex;flex-direction:column;gap:7px;}
+  .osi div{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:11px;border:1px solid #153a46;background:#030a0e;color:#41707e;font:600 .68rem 'Orbitron',sans-serif;letter-spacing:.1em;transition:all .35s;}
+  .osi div i{width:22px;text-align:center;font-size:1rem;}
+  .osi div.done{border-color:#00ffcc;color:#bffff2;background:#04231f;}
+  .osi div.now{border-color:#ff00ff;color:#fff;background:#230525;box-shadow:0 0 26px rgba(255,0,255,.6);transform:scale(1.035);}
+  @media(prefers-reduced-motion:reduce){.md-card.main,#radar-sweep,.blip circle.dot{animation:none}.md-card,.osi div{transition:none}}
+
+  /* ---- mode gate ---- */
+  #gate{position:fixed;inset:0;z-index:10005;display:none;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#061a14,#020305 72%);}
+  #gate.on{display:block;animation:gateIn .6s ease both;}
+  @keyframes gateIn{from{opacity:0}}
+  .gate-wrap{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:min(100%,900px);margin:auto;padding:28px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;}
+  @supports(height:100dvh){.gate-wrap{min-height:100dvh;}}
+  .gate-wrap h2{font:800 clamp(1.25rem,4.5vw,2.2rem) 'Orbitron',sans-serif;color:#fff;letter-spacing:.08em;text-shadow:0 0 22px #00ffcc;}
+  .gate-wrap>p{margin:8px 0 22px;font-size:.8rem;color:#8fa3ab;}
+  .gate-wrap .md-card.main{padding:34px 20px 26px;}
+  .gate-wrap .md-card.main i{font-size:2.8rem;}
+  .gate-classic{margin:18px auto 0;min-height:46px;padding:.75rem 1.4rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#cbd5e1;font:600 .65rem 'Orbitron',sans-serif;letter-spacing:.12em;}
+  .gate-classic:hover{border-color:#00ffcc;color:#00ffcc;}
+  @media(max-width:767px){
+    .gate-wrap .md-grid{gap:12px;}
+    .gate-wrap .md-card,.gate-wrap .md-card.main{padding:16px 14px;border-radius:16px;}
+    .gate-wrap .md-card.main{padding-top:30px;}
+    .gate-wrap .md-card i,.gate-wrap .md-card.main i{font-size:1.7rem;}
+    .gate-wrap .md-card b,.gate-wrap .md-card.main b{font-size:1rem;margin:7px 0 4px;}
+    .gate-wrap .md-card span{font-size:.72rem;}
+    .gate-wrap .md-card em{margin-top:10px;padding:.55rem 1rem;}
+  }
+  @media(prefers-reduced-motion:reduce){#gate.on{animation:none}}
 
 </style>
 </head>
@@ -404,7 +496,8 @@
       <a href="#hero" class="flex items-center gap-2 text-neonCyan font-orbitron font-bold text-lg tracking-wider">
         <i class="fa-solid fa-shield-halved text-neonPink animate-pulse"></i><span>VRS_SEC</span>
       </a>
-      <div class="hidden md:flex items-center gap-8 text-sm font-orbitron"><a href="#about" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> ABOUT</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-orbitron"><a href="#modes" style="color:#00ff66"><span>//</span> MODES</a>
+<a href="#about" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> ABOUT</a>
 <a href="#skills" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> SKILLS</a>
 <a href="#projects" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> PROJECTS</a>
 <a href="#journey" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> JOURNEY</a>
@@ -421,7 +514,8 @@
         <button id="mobile-menu-btn" class="md:hidden text-neonCyan text-xl p-2" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-800 flex flex-col gap-3 font-orbitron text-sm"><a href="#about" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> ABOUT</a>
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-800 flex flex-col gap-3 font-orbitron text-sm"><a href="#modes" class="mobile-link py-1" style="color:#00ff66"><span>//</span> MODES</a>
+<a href="#about" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> ABOUT</a>
 <a href="#skills" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> SKILLS</a>
 <a href="#projects" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> PROJECTS</a>
 <a href="#journey" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> JOURNEY</a>
@@ -448,9 +542,19 @@
       <a href="#projects" class="px-8 py-3 rounded-lg border border-neonCyan text-neonCyan font-orbitron font-bold tracking-wider hover:bg-neonCyan hover:text-cyberDark transition-all duration-300">VIEW MY WORK</a>
       <a href="#terminal" class="px-8 py-3 rounded-lg bg-cyberCard border border-neonPink text-neonPink font-orbitron font-bold tracking-wider hover:bg-neonPink hover:text-cyberDark hover:shadow-neon-pink transition-all duration-300">LAUNCH CLI INTERFACE</a>
     </div>
+    <button id="si-open" type="button"><i class="fa-solid fa-microchip"></i> ENTER SILICON MODE</button>
     <div class="hero-stats"><div><b>4</b><span>TRYHACKME CREDENTIALS</span></div><div><b>6</b><span>CORE SKILLS</span></div><div><b>ECE</b><span>SCET SURAT</span></div></div>
     <p class="mt-6 text-[11px] text-gray-500 font-mono desktop-only-hint">psst — try the ↑ ↑ ↓ ↓ ← → ← → B A konami sequence, or right-click anywhere.</p>
   </header>
+
+  <section id="modes" class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-gamepad text-neonCyan"></i> CHOOSE_YOUR_MODE</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div>
+    <div class="md-grid">
+      <button type="button" class="md-card main" data-mode="silicon"><small class="md-badge">★ SIGNATURE MODE ★</small><i class="fa-solid fa-microchip"></i><b>SILICON MODE</b><span>My whole portfolio as a computer chip. Power up every block.</span><em>ENTER THE CHIP →</em></button>
+      <button type="button" class="md-card" data-mode="radar" style="--c:#ff00ff"><i class="fa-solid fa-satellite-dish"></i><b>RADAR MODE</b><span>10 signals are hiding on the radar. Find every skill and certificate.</span><em>START SCAN →</em></button>
+      <button type="button" class="md-card" data-mode="packet" style="--c:#00ffcc"><i class="fa-solid fa-network-wired"></i><b>PACKET MODE</b><span>Send a packet through the 7 OSI layers. Each layer reveals a part of me.</span><em>SEND PACKET →</em></button>
+    </div>
+  </section>
 
   <section id="about" class="py-16 px-6 max-w-5xl mx-auto">
     <div class="flex items-center gap-4 mb-10">
@@ -615,6 +719,7 @@
     </div>
   </div>
 
+  <button id="md-fab" type="button"><i class="fa-solid fa-microchip"></i> MODES</button>
   <footer class="site-footer border-t border-neonCyan/30 py-8 px-6 text-center">
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="visitor-trace w-full md:w-auto" aria-live="polite" aria-atomic="true"><strong>YOUR SIGNAL TRACE · SESSION ONLY</strong><span id="trace-route">Explore the sections to build your route.</span><svg class="trace-sigil" viewBox="0 0 300 64" role="img" aria-label="A route sigil that lights up as you explore"><path class="trace-track" d="M18 38 L78 18 L138 38 L198 18 L258 38"/><path class="trace-path" id="trace-sigil-path" d=""/><circle class="trace-node" id="trace-node-hero" cx="18" cy="38" r="5"/><circle class="trace-node" id="trace-node-about" cx="78" cy="18" r="5"/><circle class="trace-node" id="trace-node-skills" cx="138" cy="38" r="5"/><circle class="trace-node" id="trace-node-goals" cx="198" cy="18" r="5"/><circle class="trace-node" id="trace-node-terminal" cx="258" cy="38" r="5"/></svg></div>
@@ -622,6 +727,56 @@
       <div class="flex items-center gap-6"><a href="https://www.linkedin.com/in/vyom-shah-a7093a37b/" target="_blank" class="text-neonCyan hover:text-neonPink transition-colors flex items-center gap-2 text-sm font-orbitron"><i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile</a></div>
     </div>
   </footer>
+</div>
+
+<div id="silicon" role="dialog" aria-modal="true" aria-label="Silicon mode: portfolio as a chip">
+  <button id="si-close" type="button">✕ EXIT CHIP</button>
+  <div class="si-wrap">
+    <svg id="si-svg" viewBox="0 0 600 600"><g id="si-traces"></g><g id="si-blocks"></g>
+      <g id="si-core" class="si-block"><rect x="222" y="222" width="156" height="156" rx="16"/><text x="300" y="292" font-size="28" font-weight="800" style="fill:#00ffcc">VYOM</text><text x="300" y="320" font-size="13" style="fill:#ff70ff" letter-spacing="3">VRS-01</text></g>
+    </svg>
+    <div class="si-side"><div class="si-panel">
+      <small id="si-count"></small>
+      <h3 id="si-title" class="font-orbitron"></h3>
+      <p id="si-text" aria-live="polite"></p>
+      <canvas id="si-scope" aria-hidden="true"></canvas>
+      <div id="si-bits"></div>
+      <button id="si-go" type="button" style="display:none">OPEN THIS SECTION →</button>
+    </div></div>
+  </div>
+</div>
+
+<div id="radar" class="md-screen" role="dialog" aria-modal="true" aria-label="Radar mode">
+  <button class="md-x" type="button">✕ EXIT RADAR</button>
+  <div class="si-wrap">
+    <svg id="radar-svg" viewBox="0 0 600 600">
+      <defs><linearGradient id="sweepG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00ff66" stop-opacity="0"/><stop offset="1" stop-color="#00ff66" stop-opacity=".4"/></linearGradient></defs>
+      <g fill="none" stroke="#0d4a32" stroke-width="1.5"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="185"/><circle cx="300" cy="300" r="280"/><path d="M20 300H580M300 20V580"/></g>
+      <g id="radar-sweep"><path d="M300 300 L300 20 A280 280 0 0 1 542 160 Z" fill="url(#sweepG)"/><path d="M300 300L542 160" stroke="#00ff66" stroke-width="2"/></g>
+      <g id="radar-blips"></g>
+    </svg>
+    <div class="si-side"><div class="si-panel"><small id="radar-count"></small><h3 id="radar-title" class="font-orbitron">SCANNING TARGET: VYOM</h3><p id="radar-text" aria-live="polite">Unknown signals detected. Tap a pink dot to identify it.</p></div></div>
+  </div>
+</div>
+<div id="packet" class="md-screen" role="dialog" aria-modal="true" aria-label="Packet mode">
+  <button class="md-x" type="button">✕ EXIT PACKET</button>
+  <div class="si-wrap">
+    <div class="osi" id="osi"></div>
+    <div class="si-side"><div class="si-panel"><small id="pk-count"></small><h3 id="pk-title" class="font-orbitron"></h3><p id="pk-text" aria-live="polite"></p><button id="pk-next" type="button" style="margin-top:12px;padding:.7rem 1.2rem;border-radius:9px;background:#00ffcc;color:#02150f;font:700 .68rem Orbitron,sans-serif;letter-spacing:.1em"></button></div></div>
+  </div>
+</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Choose a mode to enter">
+  <div class="gate-wrap">
+    <h2>SELECT YOUR MODE</h2>
+    <p>How do you want to explore Vyom's portfolio?</p>
+    <div class="md-grid">
+      <button type="button" class="md-card main" data-gate="silicon"><small class="md-badge">★ SIGNATURE MODE ★</small><i class="fa-solid fa-microchip"></i><b>SILICON MODE</b><span>My portfolio as a computer chip. Power up every block.</span><em>ENTER THE CHIP →</em></button>
+      <button type="button" class="md-card" data-gate="radar" style="--c:#ff00ff"><i class="fa-solid fa-satellite-dish"></i><b>RADAR MODE</b><span>Scan for my hidden skills and certificates.</span><em>START SCAN →</em></button>
+      <button type="button" class="md-card" data-gate="packet" style="--c:#00ffcc"><i class="fa-solid fa-network-wired"></i><b>PACKET MODE</b><span>Discover me through the 7 OSI layers.</span><em>SEND PACKET →</em></button>
+    </div>
+    <div><button type="button" class="gate-classic" data-gate="classic">CLASSIC MODE · GO STRAIGHT TO THE SITE</button></div>
+  </div>
 </div>
 
 <script>
@@ -707,9 +862,7 @@ function enterPortfolio(){
   splash.classList.add('opacity-0');
   setTimeout(()=>{
     splash.style.display='none';
-    main.classList.remove('hidden');
-    setTimeout(()=>main.classList.remove('opacity-0'),50);
-    requestAnimationFrame(stopDocumentAtFooter);
+    document.getElementById('gate').classList.add('on');
   },1000);
 }
 function selectIntroSide(side){
@@ -1313,6 +1466,126 @@ if('IntersectionObserver' in window){
   $('ctf-msg').textContent='4 levels. no experience needed.';
   show();
 })();
+
+// ===== Silicon mode =====
+(function(){
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  const B=[
+    ['about','ROM','ABOUT',30,30,'Permanent memory. ECE at SCET Surat, with VLSI and data science next on the roadmap.'],
+    ['skills','ALU','SKILLS',230,20,'Where the work gets done. Python, Java, C/C++, Kali Linux, Nmap, web development.'],
+    ['projects','CACHE','PROJECTS',430,30,'Things I have built, kept close. This site and the Cyber Lab inside it.'],
+    ['journey','CLOCK','JOURNEY',450,240,'Every tick moves forward. Linux, Nmap, Pre Security, SOC L1, and next: Security+.'],
+    ['contact','I/O','CONTACT',430,450,'The pins to the outside world. Send me a signal on LinkedIn.'],
+    ['terminal','UART','TERMINAL',230,460,'A serial line straight into the system. Type help and see what answers.'],
+    ['ctf','FIREWALL','HACK ME',30,450,'You were not supposed to get this far. Four locks. Try to get root.'],
+    ['lab','CRYPTO','CYBER LAB',10,240,'The encryption core. Hash text, break a Caesar cipher, test a password.']
+  ];
+  const root=$('silicon'), lit=new Set(); let sel=null, word='VYOM', raf=0, last=null;
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+  const items=B.map(b=>{
+    const [id,chip,name,x,y]=b, cx=x+70, cy=y+60;
+    const d=Math.abs(cx-300)<5||Math.abs(cy-300)<5?`M300 300 L${cx} ${cy}`:`M300 300 L300 ${(300+cy)/2} L${cx} ${(300+cy)/2} L${cx} ${cy}`;
+    el('path',{d,class:'si-trace'},$('si-traces'));
+    const live=el('path',{d,class:'si-live',pathLength:100},$('si-traces'));
+    const g=el('g',{class:'si-block',tabindex:0,role:'button','aria-label':name},$('si-blocks'));
+    el('rect',{x,y,width:140,height:120,rx:14},g);
+    el('text',{x:cx,y:cy-2,'font-size':chip.length>6?19:25,'font-weight':800},g).textContent=chip;
+    el('text',{x:cx,y:cy+26,'font-size':12,'letter-spacing':2},g).textContent=name;
+    const go=()=>pick(b,g,live);
+    g.addEventListener('click',go);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    return {g,live};
+  });
+  function status(){ $('si-count').textContent=lit.size===B.length?'CHIP FULLY POWERED':'POWER '+lit.size+' / '+B.length; $('si-core').classList.toggle('full',lit.size===B.length); }
+  function pick(b,g,live){
+    lit.add(b[0]); sel=b[0]; word=b[2]; live.classList.add('on'); g.classList.add('on');
+    items.forEach(i=>i.g.classList.toggle('sel',i.g===g));
+    $('si-title').textContent=b[1]+' // '+b[2]; $('si-text').textContent=b[5];
+    $('si-go').style.display='inline-block'; bits(); status();
+  }
+  function bits(){ $('si-bits').textContent='TX "'+word+'"  '+[...word].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' '); }
+  function scope(t){
+    const c=$('si-scope'), r=devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight;
+    if(c.width!==w*r){c.width=w*r;c.height=h*r;}
+    const x=c.getContext('2d'); x.setTransform(r,0,0,r,0,0); x.clearRect(0,0,w,h);
+    x.strokeStyle='rgba(0,255,102,.1)'; x.lineWidth=1; x.beginPath();
+    for(let i=0;i<w;i+=26){x.moveTo(i,0);x.lineTo(i,h);} for(let j=0;j<h;j+=26){x.moveTo(0,j);x.lineTo(w,j);} x.stroke();
+    const s=[...word].map(ch=>ch.charCodeAt(0).toString(2).padStart(8,'0')).join('');
+    const bw=13, off=matchMedia('(prefers-reduced-motion:reduce)').matches?0:t*.04;
+    x.strokeStyle='#00ff66'; x.lineWidth=2; x.shadowColor='#00ff66'; x.shadowBlur=9; x.beginPath();
+    for(let i=Math.floor(off/bw);i*bw-off<w;i++){const y=s[i%s.length]==='1'?h*.25:h*.75, a=i*bw-off; x.lineTo(a,y);x.lineTo(a+bw,y);}
+    x.stroke(); x.shadowBlur=0;
+    raf=requestAnimationFrame(scope);
+  }
+  function open(){
+    last=document.activeElement; root.classList.add('on'); document.documentElement.style.overflow='hidden';
+    if(!sel){$('si-title').textContent='WELCOME INSIDE MY MIND'; $('si-text').textContent='This chip is me. Tap any block to send power to it. Light up all eight.';}
+    bits(); status(); cancelAnimationFrame(raf); raf=requestAnimationFrame(scope); $('si-close').focus();
+  }
+  function close(){ root.classList.remove('on'); document.documentElement.style.overflow=''; cancelAnimationFrame(raf); }
+  $('si-open').addEventListener('click',()=>{open();});
+  $('si-close').addEventListener('click',()=>{close();last?.focus?.({preventScroll:true});});
+  $('si-go').addEventListener('click',()=>{const id=sel;close();document.getElementById(id).scrollIntoView();});
+  // keep the site's global key shortcuts (terminal auto-typing) quiet while inside the chip
+  window.addEventListener('keydown',e=>{
+    if(!root.classList.contains('on'))return;
+    if(e.key==='Escape'){close();}
+    if(!e.target.closest?.('.si-block'))e.stopPropagation();
+  },true);
+  $('si-blocks').addEventListener('keydown',e=>e.stopPropagation());
+})();
+
+// ===== Radar + Packet modes =====
+(function(){
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  let cur=null;
+  function open(e){cur=e;e.classList.add('on');e.scrollTop=0;document.documentElement.style.overflow='hidden';e.querySelector('.md-x').focus();}
+  function close(){if(!cur)return;cur.classList.remove('on');cur=null;document.documentElement.style.overflow='';}
+  document.querySelectorAll('.md-x').forEach(b=>b.addEventListener('click',close));
+  window.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();if(!e.target.closest?.('.blip'))e.stopPropagation();},true);
+  $('radar-blips').addEventListener('keydown',e=>e.stopPropagation());
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.dataset.mode; if(m==='silicon') $('si-open').click(); else open($(m));
+  }));
+  $('md-fab').addEventListener('click',()=>$('modes').scrollIntoView());
+
+  const S=[['PYTHON','Scripting and automation.'],['JAVA','Object-oriented programming.'],['C / C++','Low-level systems.'],['KALI','Kali Linux and its pentesting tools.'],['WEB DEV','Frontend and web security.'],['NMAP','Network discovery and recon.'],['LINUX CERT','TryHackMe: Linux Basics.'],['NMAP CERT','TryHackMe: Nmap Basics.'],['PRE SEC','TryHackMe: Pre Security Pathway.'],['SOC L1','TryHackMe: SOC Analyst Level 1. SIEM, threat intel, incident response.']];
+  const found=new Set(), count=()=>$('radar-count').textContent=found.size===S.length?'SCAN COMPLETE':'SIGNALS FOUND '+found.size+' / '+S.length;
+  S.forEach(([n,d],i)=>{
+    const a=i/S.length*Math.PI*2-1.2, r=i%2?215:135, x=300+Math.cos(a)*r, y=300+Math.sin(a)*r;
+    const g=document.createElementNS(NS,'g'); g.setAttribute('class','blip'); g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label','Signal '+(i+1));
+    g.innerHTML=`<circle cx="${x}" cy="${y}" r="34" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+32}">${n}</text>`;
+    const hit=()=>{found.add(i);g.classList.add('on');$('radar-title').textContent=n;$('radar-text').textContent=found.size===S.length?d+' That was the last one. You now know everything I can do.':d;count();};
+    g.addEventListener('click',hit);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}});
+    $('radar-blips').appendChild(g);
+  });
+  count();
+
+  const L=[['APPLICATION','fa-window-maximize','What you see: an aspiring ethical hacker who builds things like this website.'],['PRESENTATION','fa-lock','How I encode ideas: Python, Java, C and C++.'],['SESSION','fa-handshake','Staying on watch: I completed the TryHackMe SOC Analyst L1 path.'],['TRANSPORT','fa-truck-fast','What carries me: Linux fundamentals and Kali.'],['NETWORK','fa-route','Where I explore: recon and network scanning with Nmap.'],['DATA LINK','fa-link','What connects it: B.Tech in Electronics & Communication at SCET Surat.'],['PHYSICAL','fa-bolt','Right down at the bottom: hardware and silicon. VLSI is where I am heading.']];
+  let k=-1;
+  $('osi').innerHTML=L.map((l,i)=>`<div><i class="fa-solid ${l[1]}"></i>L${7-i} · ${l[0]}</div>`).join('');
+  function draw(){
+    [...$('osi').children].forEach((d,i)=>{d.classList.toggle('now',i===k);d.classList.toggle('done',i<k||k===7);});
+    const t=$('pk-title'),p=$('pk-text'),b=$('pk-next');
+    if(k<0){$('pk-count').textContent='PACKET READY';t.textContent='WHO IS VYOM?';p.textContent='You just sent that question. Follow the packet down all 7 layers to get the answer.';b.textContent='SEND PACKET ▶';}
+    else if(k<7){$('pk-count').textContent='LAYER '+(7-k)+' OF 7';t.textContent=L[k][0];p.textContent=L[k][2];b.textContent=k<6?'NEXT LAYER ▼':'DELIVER ▼';}
+    else{$('pk-count').textContent='PACKET DELIVERED · 0% LOSS';t.textContent='ACK: VYOM SHAH';p.textContent='Hardware at the bottom, security at the top. That is me, the full stack.';b.textContent='SEND AGAIN ↺';}
+  }
+  $('pk-next').addEventListener('click',()=>{k=k===7?-1:k+1;draw();});
+  draw();
+})();
+
+// ===== Mode gate: site appears only after a mode is picked =====
+document.querySelectorAll('[data-gate]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('gate').classList.remove('on');
+  main.classList.remove('hidden');
+  setTimeout(()=>main.classList.remove('opacity-0'),50);
+  window.scrollTo(0,0);
+  requestAnimationFrame(stopDocumentAtFooter);
+  const m=b.dataset.gate;
+  if(m!=='classic') document.querySelector('#modes [data-mode="'+m+'"]').click();
+}));
 </script>
 </body>
 </html>
