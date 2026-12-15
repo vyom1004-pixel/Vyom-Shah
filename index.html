@@ -307,6 +307,23 @@
   @keyframes nameSignalShimmer{0%,100%{background-position:0% 50%;text-shadow:0 0 15px rgba(0,255,204,.22)}50%{background-position:100% 50%;text-shadow:0 0 24px rgba(255,0,255,.28)}}
   @media(prefers-reduced-motion:reduce){.signal-reveal.signal-visible > *,#splash .splash-name{animation:none}}
 
+
+  /* Keep the complete welcome block centered and in front of every photo layer. */
+  #splash .splash-content{position:absolute!important;z-index:100!important;isolation:isolate;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(92vw,900px)!important;max-width:900px;text-align:center;background:linear-gradient(180deg,rgba(4,7,13,.78),rgba(4,7,13,.88));border:1px solid rgba(0,255,204,.3);border-radius:18px;backdrop-filter:blur(9px);box-shadow:0 18px 60px rgba(0,0,0,.42);}
+  #splash .splash-kicker,#splash .splash-name,#splash .splash-tagline,#splash .splash-terminal-hint,#splash .splash-direction,#splash .splash-cta{position:relative;z-index:101;margin-left:auto;margin-right:auto;text-align:center;}
+  #splash .splash-name{width:100%;max-width:100%;white-space:normal;overflow-wrap:normal;text-wrap:balance;}
+
+
+  /* Transparent top navigation/title bar. */
+  #main>nav{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:rgba(0,255,204,.18)!important;box-shadow:none!important;}
+
+
+  #main>nav{background:transparent!important;background-color:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}
+
+  /* Remove the welcome panel plate while retaining the centered foreground text. */
+  #splash .splash-content{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+  #splash .splash-name,#splash .splash-tagline,#splash .splash-kicker,#splash .splash-terminal-hint{filter:drop-shadow(0 2px 10px rgba(0,0,0,.92));}
+
 </style>
 </head>
 <body class="scanlines relative">
