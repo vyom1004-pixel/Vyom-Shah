@@ -324,14 +324,42 @@
   #splash .splash-content{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
   #splash .splash-name,#splash .splash-tagline,#splash .splash-kicker,#splash .splash-terminal-hint{filter:drop-shadow(0 2px 10px rgba(0,0,0,.92));}
 
+  /* ---- portfolio additions ---- */
+  #main>nav .md\:flex{display:none;}
+  @media(min-width:1280px){#main>nav .md\:flex{display:flex;gap:1.25rem;font-size:.75rem;}}
+  @media(min-width:768px) and (max-width:1279px){#mobile-menu-btn{display:block!important;}#mobile-menu:not(.hidden){display:flex!important;}}
+  #main section[id],#main header[id]{scroll-margin-top:72px;}
+  .hero-avatar{width:168px;height:168px;margin:0 auto 1.5rem;border-radius:50%;padding:4px;background:conic-gradient(#00ffcc,#ff00ff,#00ff66,#00ffcc);box-shadow:0 0 38px rgba(0,255,204,.45);}
+  .hero-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 25%;border:4px solid #07090f;}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;max-width:620px;margin:2.25rem auto 0;}
+  .hero-stats div{padding:.9rem .4rem;border:1px solid rgba(0,255,204,.3);border-radius:12px;background:rgba(13,17,26,.85);}
+  .hero-stats b{display:block;font:800 1.6rem 'Orbitron',sans-serif;color:#fff;text-shadow:0 0 14px #00ffcc;}
+  .hero-stats span{font-size:.65rem;letter-spacing:.1em;color:#8fa3ab;}
+  .pf-card{background:rgba(13,17,26,.92);border:1px solid rgba(0,255,204,.32);border-radius:14px;padding:1.5rem;transition:border-color .25s,transform .25s,box-shadow .25s;}
+  .pf-card:hover{border-color:#ff00ff;transform:translateY(-4px);box-shadow:0 0 28px rgba(255,0,255,.25);}
+  .pf-card h3{color:#fff;font-weight:700;margin:.8rem 0 .5rem;}
+  .pf-card p{color:#cbd5e1;font-size:.85rem;line-height:1.6;}
+  .pf-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:1rem;}
+  .pf-tags span{font-size:.65rem;padding:.25rem .55rem;border-radius:999px;background:rgba(0,255,204,.1);border:1px solid rgba(0,255,204,.3);}
+  .journey{max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
+  .journey .step{width:100%;}
+  .journey .link{width:2px;height:30px;background:linear-gradient(#00ffcc,#ff00ff);box-shadow:0 0 10px #00ffcc;}
+  .journey small{font:600 .65rem 'Orbitron',sans-serif;letter-spacing:.16em;}
+  .lab-in{width:100%;background:#05070a;border:1px solid rgba(0,255,204,.35);border-radius:9px;padding:.7rem;color:#fff;font-size:16px;outline:none;margin-top:1rem;}
+  .lab-in:focus{border-color:#ff00ff;}
+  .lab-out{margin-top:.8rem;min-height:3.2rem;padding:.6rem;border-radius:9px;background:rgba(0,0,0,.55);color:#00ff66;font-size:.75rem;line-height:1.55;overflow-wrap:anywhere;user-select:text!important;-webkit-user-select:text!important;}
+  .lab-meter{height:6px;border-radius:9px;background:#111;margin-top:.8rem;overflow:hidden;}
+  .lab-meter i{display:block;height:100%;width:0;transition:width .3s,background .3s;}
+  .lab-range{width:100%;margin-top:.8rem;accent-color:#ff00ff;}
+
 </style>
 </head>
 <body class="scanlines relative">
 
 <canvas id="matrix-canvas"></canvas><div id="cursor-dots" aria-hidden="true"></div>
 <div id="hud">
-  <div class="row"><span>IP</span><span id="hud-ip">10.42.â€”.â€”</span></div>
-  <div class="row"><span>PING</span><span id="hud-ping">â€” ms</span></div>
+  <div class="row"><span>IP</span><span id="hud-ip">10.42.—.—</span></div>
+  <div class="row"><span>PING</span><span id="hud-ping">— ms</span></div>
   <div class="row"><span>CPU</span><span class="bar"><i id="hud-cpu" style="width:40%"></i></span></div>
   <div class="row"><span>MEM</span><span class="bar"><i id="hud-mem" style="width:55%"></i></span></div>
   <div class="row"><span>UPTIME</span><span id="hud-time">00:00:00</span></div>
@@ -376,11 +404,14 @@
       <a href="#hero" class="flex items-center gap-2 text-neonCyan font-orbitron font-bold text-lg tracking-wider">
         <i class="fa-solid fa-shield-halved text-neonPink animate-pulse"></i><span>VRS_SEC</span>
       </a>
-      <div class="hidden md:flex items-center gap-8 text-sm font-orbitron">
-        <a href="#about" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> ABOUT</a>
-        <a href="#skills" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> SKILLS & CERTS</a>
-        <a href="#goals" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> GOALS</a>
-        <a href="#terminal" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> TERMINAL</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-orbitron"><a href="#about" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> ABOUT</a>
+<a href="#skills" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> SKILLS</a>
+<a href="#projects" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> PROJECTS</a>
+<a href="#journey" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> JOURNEY</a>
+<a href="#lab" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> CYBER LAB</a>
+<a href="#goals" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> GOALS</a>
+<a href="#terminal" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> TERMINAL</a>
+<a href="#contact" class="text-gray-300 hover:text-neonCyan transition-colors"><span>//</span> CONTACT</a>
       </div>
       <div class="flex items-center gap-4">
         <a href="https://www.linkedin.com/in/vyom-shah-a7093a37b/" target="_blank" class="px-4 py-2 rounded bg-neonCyan/10 border border-neonCyan text-neonCyan hover:bg-neonCyan hover:text-cyberDark transition-all text-xs font-orbitron flex items-center gap-2 shadow-neon-cyan">
@@ -389,16 +420,20 @@
         <button id="mobile-menu-btn" class="md:hidden text-neonCyan text-xl p-2" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-800 flex flex-col gap-3 font-orbitron text-sm">
-      <a href="#about" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> ABOUT</a>
-      <a href="#skills" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> SKILLS & CERTS</a>
-      <a href="#goals" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> GOALS</a>
-      <a href="#terminal" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> TERMINAL</a>
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-800 flex flex-col gap-3 font-orbitron text-sm"><a href="#about" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> ABOUT</a>
+<a href="#skills" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> SKILLS</a>
+<a href="#projects" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> PROJECTS</a>
+<a href="#journey" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> JOURNEY</a>
+<a href="#lab" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> CYBER LAB</a>
+<a href="#goals" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> GOALS</a>
+<a href="#terminal" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> TERMINAL</a>
+<a href="#contact" class="mobile-link text-gray-300 hover:text-neonCyan py-1"><span>//</span> CONTACT</a>
     </div>
   </nav>
 
   <header id="hero" class="relative py-24 px-6 text-center max-w-5xl mx-auto">
     <div class="absolute inset-0 -z-10 bg-radial from-neonCyan/10 via-transparent to-transparent blur-3xl"></div>
+    <div class="hero-avatar"><img id="hero-photo" alt="Vyom Rupeshkumar Shah"></div><br>
     <div class="hero-status inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyberCard border border-neonPink/50 text-neonPink text-xs mb-6 shadow-neon-pink">
       <span class="w-2 h-2 rounded-full bg-neonPink animate-ping"></span>STATUS: READY FOR CYBERSECURITY OPERATIONS
     </div>
@@ -408,9 +443,11 @@
     <p class="text-xl md:text-2xl text-neonCyan font-mono mb-8 tracking-wide drop-shadow-[0_0_10px_rgba(0,255,204,0.4)]">B.Tech ECE Student | Aspiring Ethical Hacker</p>
     <div class="hero-actions flex flex-wrap justify-center gap-4">
       <a href="#skills" class="px-8 py-3 rounded-lg bg-neonCyan text-cyberDark font-orbitron font-bold tracking-wider hover:bg-white hover:shadow-neon-cyan transition-all duration-300">EXPLORE CREDENTIALS</a>
+      <a href="#projects" class="px-8 py-3 rounded-lg border border-neonCyan text-neonCyan font-orbitron font-bold tracking-wider hover:bg-neonCyan hover:text-cyberDark transition-all duration-300">VIEW MY WORK</a>
       <a href="#terminal" class="px-8 py-3 rounded-lg bg-cyberCard border border-neonPink text-neonPink font-orbitron font-bold tracking-wider hover:bg-neonPink hover:text-cyberDark hover:shadow-neon-pink transition-all duration-300">LAUNCH CLI INTERFACE</a>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500 font-mono desktop-only-hint">psst â€” try the â†‘ â†‘ â†“ â†“ â† â†’ â† â†’ B A konami sequence, or right-click anywhere.</p>
+    <div class="hero-stats"><div><b>4</b><span>TRYHACKME CREDENTIALS</span></div><div><b>6</b><span>CORE SKILLS</span></div><div><b>ECE</b><span>SCET SURAT</span></div></div>
+    <p class="mt-6 text-[11px] text-gray-500 font-mono desktop-only-hint">psst — try the ↑ ↑ ↓ ↓ ← → ← → B A konami sequence, or right-click anywhere.</p>
   </header>
 
   <section id="about" class="py-16 px-6 max-w-5xl mx-auto">
@@ -485,6 +522,16 @@
     </div>
   </section>
 
+<section id="projects" class="py-16 px-6 max-w-5xl mx-auto"><div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-folder-open text-neonCyan"></i> FEATURED_PROJECTS</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="pf-card"><i class="fa-solid fa-laptop-code text-3xl text-neonCyan"></i><h3 class="font-orbitron">Cyberpunk Portfolio</h3><p>This website: matrix rain, a split-identity intro screen, a working command-line interface and hidden easter eggs.</p><div class="pf-tags"><span>HTML</span><span>Tailwind</span><span>JavaScript</span></div></div>
+      <div class="pf-card"><i class="fa-solid fa-flask text-3xl text-neonPink"></i><h3 class="font-orbitron">Cyber Lab</h3><p>In-browser security toolkit with a password analyzer, SHA-256 hasher and Caesar cipher. Nothing typed leaves the device.</p><div class="pf-tags"><span>JavaScript</span><span>Web Crypto</span></div><a href="#lab" class="inline-block mt-4 text-xs font-orbitron text-neonPink">TRY IT →</a></div>
+      <div class="pf-card" style="border-style:dashed"><i class="fa-solid fa-hammer text-3xl text-neonGreen"></i><h3 class="font-orbitron">Next Build</h3><p>New cybersecurity and ECE projects will be added here. Follow along on LinkedIn.</p><div class="pf-tags"><span>Coming soon</span></div></div>
+    </div>
+  </section>
+
+<section id="journey" class="py-16 px-6 max-w-5xl mx-auto"><div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-route text-neonCyan"></i> MY_JOURNEY</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div><div class="journey"><div class="pf-card step"><small class="text-neonCyan">FOUNDATION</small><h3 class="font-orbitron">B.Tech ECE at SCET Surat</h3><p>Building a base in electronics, communication systems and programming.</p></div><div class="link"></div><div class="pf-card step"><small class="text-neonCyan">COMPLETED</small><h3 class="font-orbitron">TryHackMe: Linux + Nmap</h3><p>Command-line fundamentals, network scanning and enumeration.</p></div><div class="link"></div><div class="pf-card step"><small class="text-neonPink">COMPLETED</small><h3 class="font-orbitron">Pre Security + SOC Analyst L1</h3><p>Networking, web and OS basics, then SIEM, threat intelligence and incident response.</p></div><div class="link"></div><div class="pf-card step"><small class="text-neonGreen">NEXT</small><h3 class="font-orbitron">Security+ → CEH → OSCP → CHFI</h3><p>Working toward industry certifications, with VLSI and data science alongside.</p></div></div></section>
+
   <section id="goals" class="py-16 px-6 max-w-5xl mx-auto">
     <div class="flex items-center gap-4 mb-10">
       <div class="h-px bg-neonCyan flex-grow opacity-50"></div>
@@ -495,6 +542,14 @@
       <div class="cyber-border bg-cyberCard/90 rounded-xl p-6 relative overflow-hidden"><div class="absolute -right-4 -bottom-4 text-6xl text-neonCyan/10 font-bold font-orbitron">01</div><div class="text-neonCyan font-orbitron font-bold text-lg mb-3">OSCP Mastery</div><p class="text-gray-300 text-sm">Master advanced penetration testing and ethical hacking up to OSCP-level proficiency through rigorous lab simulations.</p></div>
       <div class="cyber-border bg-cyberCard/90 rounded-xl p-6 relative overflow-hidden"><div class="absolute -right-4 -bottom-4 text-6xl text-neonPink/10 font-bold font-orbitron">02</div><div class="text-neonPink font-orbitron font-bold text-lg mb-3">Industry Certs</div><p class="text-gray-300 text-sm">Acquire premier global security certifications: CompTIA Security+, CEH, OSCP, and CHFI for digital forensics.</p></div>
       <div class="cyber-border bg-cyberCard/90 rounded-xl p-6 relative overflow-hidden"><div class="absolute -right-4 -bottom-4 text-6xl text-neonGreen/10 font-bold font-orbitron">03</div><div class="text-neonGreen font-orbitron font-bold text-lg mb-3">Cross-Domain Synergy</div><p class="text-gray-300 text-sm">Build a unique professional career combining ECE hardware engineering, VLSI semiconductor design, and cybersecurity.</p></div>
+    </div>
+  </section>
+
+<section id="lab" class="py-16 px-6 max-w-5xl mx-auto"><div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-flask text-neonCyan"></i> CYBER_LAB</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="pf-card"><i class="fa-solid fa-key text-2xl text-neonCyan"></i><h3 class="font-orbitron">Password Analyzer</h3><p>A rough strength estimate. Don't enter a real password.</p><input id="lab-pass" class="lab-in" type="text" autocomplete="off" placeholder="type a test password" aria-label="Test password"><div class="lab-meter"><i id="lab-bar"></i></div><div id="lab-pass-out" class="lab-out">waiting for input...</div></div>
+      <div class="pf-card"><i class="fa-solid fa-fingerprint text-2xl text-neonPink"></i><h3 class="font-orbitron">SHA-256 Hasher</h3><p>Change one letter and watch the whole hash change.</p><input id="lab-hash" class="lab-in" type="text" autocomplete="off" placeholder="text to hash" aria-label="Text to hash"><div id="lab-hash-out" class="lab-out">waiting for input...</div></div>
+      <div class="pf-card"><i class="fa-solid fa-lock text-2xl text-neonGreen"></i><h3 class="font-orbitron">Caesar Cipher</h3><p>One of the oldest ciphers. Drag to change the shift.</p><input id="lab-caesar" class="lab-in" type="text" autocomplete="off" value="hello vyom" aria-label="Text to encrypt"><input id="lab-shift" class="lab-range" type="range" min="1" max="25" value="3" aria-label="Shift"><div id="lab-caesar-out" class="lab-out"></div></div>
     </div>
   </section>
 
@@ -509,7 +564,7 @@
     <div class="bg-black border border-neonCyan/60 rounded-xl shadow-[0_0_30px_rgba(0,255,204,0.2)] overflow-hidden">
       <div class="terminal-topbar bg-cyberCard px-4 py-3 border-b border-neonCyan/30 flex items-center justify-between">
         <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div><span class="ml-4 text-xs text-gray-400 font-mono">vyom@vrs-cyber-terminal:<span id="term-path-head">~</span></span></div>
-        <div class="text-xs text-neonCyan font-orbitron">BASH v5.2 Â· KALI</div>
+        <div class="text-xs text-neonCyan font-orbitron">BASH v5.2 · KALI</div>
       </div>
       <div id="terminal-body" class="p-6 font-mono text-sm h-80 overflow-y-auto space-y-2 text-neonCyan">
         <p class="text-gray-400">System initialization complete. Click <button type="button" data-help-link class="text-neonPink font-bold underline">help</button> to view available commands.</p>
@@ -520,6 +575,10 @@
         <button id="terminal-submit" class="px-4 py-1 rounded bg-neonCyan/20 text-neonCyan border border-neonCyan text-xs font-orbitron hover:bg-neonCyan hover:text-cyberDark transition-all">EXEC</button>
       </div>
     </div>
+  </section>
+
+<section id="contact" class="py-16 px-6 max-w-5xl mx-auto"><div class="flex items-center gap-4 mb-10"><div class="h-px bg-neonCyan flex-grow opacity-50"></div><h2 class="text-2xl md:text-3xl font-orbitron font-bold text-neonPink tracking-wider flex items-center gap-3"><i class="fa-solid fa-satellite-dish text-neonCyan"></i> ESTABLISH_CONNECTION</h2><div class="h-px bg-neonCyan flex-grow opacity-50"></div></div>
+    <div class="pf-card" style="max-width:640px;margin:0 auto"><h3 class="font-orbitron text-xl">Let's work together</h3><p>Open to cybersecurity internships, CTF teams and projects that mix hardware with security.</p><a href="https://www.linkedin.com/in/vyom-shah-a7093a37b/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-6 px-7 py-3 rounded-lg bg-neonCyan text-cyberDark font-orbitron font-bold text-sm tracking-wider hover:bg-white transition-all"><i class="fa-brands fa-linkedin-in"></i> CONNECT ON LINKEDIN</a></div>
   </section>
 
   <div id="cert-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex justify-center items-center p-4">
@@ -549,7 +608,7 @@ const canvas = document.getElementById('matrix-canvas');
 const ctx = canvas.getContext('2d');
 function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
 addEventListener('resize', resizeCanvas); resizeCanvas();
-const katakana = 'ã‚¢ã‚¡ã‚«ã‚µã‚¿ãƒŠãƒãƒžãƒ¤ãƒ£ãƒ©ãƒ¯ã‚¬ã‚¶ãƒ€ãƒãƒ‘ã‚¤ã‚£ã‚­ã‚·ãƒãƒ‹ãƒ’ãƒŸãƒªãƒ°ã‚®ã‚¸ãƒ‚ãƒ“ãƒ”ã‚¦ã‚¥ã‚¯ã‚¹ãƒ„ãƒŒãƒ•ãƒ ãƒ¦ãƒ¥ãƒ«ã‚°ã‚ºãƒ–ãƒ…ãƒ—ã‚¨ã‚§ã‚±ã‚»ãƒ†ãƒãƒ˜ãƒ¡ãƒ¬ãƒ±ã‚²ã‚¼ãƒ‡ãƒ™ãƒšã‚ªã‚©ã‚³ã‚½ãƒˆãƒŽãƒ›ãƒ¢ãƒ¨ãƒ§ãƒ­ãƒ²ã‚´ã‚¾ãƒ‰ãƒœãƒãƒ´ãƒƒãƒ³';
+const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
 const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-/<>[]{}';
 const alphabet = katakana + latin;
 const fontSize = 16;
@@ -746,17 +805,17 @@ function pre(html){ const d = document.createElement('pre'); d.className='text-g
 
 // ---- virtual filesystem ----
 const vfs = { type:'dir', children:{
-  'about.txt': { type:'file', content:'Vyom Rupeshkumar Shah â€” B.Tech ECE student at SCET Surat.\nAspiring ethical hacker, VLSI enthusiast.' },
+  'about.txt': { type:'file', content:'Vyom Rupeshkumar Shah — B.Tech ECE student at SCET Surat.\nAspiring ethical hacker, VLSI enthusiast.' },
   'skills.txt': { type:'file', content:'Python, Java, C/C++, Kali Linux, Nmap, Web Dev, SOC fundamentals.' },
   'goals.txt': { type:'file', content:'OSCP-level proficiency -> Security+ -> CEH -> CHFI -> ECE/security cross-domain career.' },
   'certs': { type:'dir', children:{
-      'linux_basics.cert': { type:'file', content:'TryHackMe :: Linux Basics â€” Fundamentals & CLI operations. STATUS: VERIFIED' },
-      'nmap_basics.cert': { type:'file', content:'TryHackMe :: Nmap Basics â€” Network scanning & enumeration. STATUS: VERIFIED' },
-      'pre_security.cert': { type:'file', content:'TryHackMe :: Pre Security Pathway â€” Networking, Web, OS fundamentals. STATUS: OFFICIAL' },
-      'soc_analyst.cert': { type:'file', content:'TryHackMe :: SOC Analyst L1 â€” SIEM, threat intel, incident response. STATUS: OFFICIAL' },
+      'linux_basics.cert': { type:'file', content:'TryHackMe :: Linux Basics — Fundamentals & CLI operations. STATUS: VERIFIED' },
+      'nmap_basics.cert': { type:'file', content:'TryHackMe :: Nmap Basics — Network scanning & enumeration. STATUS: VERIFIED' },
+      'pre_security.cert': { type:'file', content:'TryHackMe :: Pre Security Pathway — Networking, Web, OS fundamentals. STATUS: OFFICIAL' },
+      'soc_analyst.cert': { type:'file', content:'TryHackMe :: SOC Analyst L1 — SIEM, threat intel, incident response. STATUS: OFFICIAL' },
   }},
   'projects': { type:'dir', children:{
-      'readme.md': { type:'file', content:'# projects\nportfolio.html â€” this very site, built with a matrix rain and way too many easter eggs.' },
+      'readme.md': { type:'file', content:'# projects\nportfolio.html — this very site, built with a matrix rain and way too many easter eggs.' },
   }},
   'secrets.txt': { type:'file', content:'nice try. there is nothing here except this message and my growing respect for your curiosity.' },
 }};
@@ -780,10 +839,10 @@ const toolBanner = {
     const target = arg || '192.168.1.1';
     return `Starting Nmap 7.94 ( https://nmap.org ) at ${new Date().toUTCString()}\nNmap scan report for ${target}\nHost is up (0.0${Math.floor(Math.random()*9)}s latency).\n\nPORT     STATE  SERVICE\n22/tcp   open   ssh\n80/tcp   open   http\n443/tcp  open   https\n3306/tcp closed mysql\n\nNmap done: 1 IP address (1 host up) scanned in 1.4${Math.floor(Math.random()*9)} seconds`;
   },
-  hydra: () => `Hydra v9.5 starting...\n[DATA] max 16 tasks per target\n[ATTEMPT] target ${['10.0.0.','192.168.0.'][Math.floor(Math.random()*2)]}${Math.floor(Math.random()*255)}\ndemo mode â€” no real targets are attacked from this site.`,
-  sqlmap: () => `sqlmap/1.8 â€” automatic SQL injection tool\n[!] legal disclaimer: for authorized testing only.\ndemo mode â€” this terminal is decorative, no requests leave your browser.`,
-  msfconsole: () => `      =[ metasploit v6.4 ]\n+ -- --=[ 2400+ exploits | 1200+ payloads ]\n\nmsf6 > demo mode â€” full framework not loaded in a portfolio site :)`,
-  aircrack: () => `Aircrack-ng 1.7\nReading packets... done.\ndemo mode â€” no wireless interface available in-browser.`,
+  hydra: () => `Hydra v9.5 starting...\n[DATA] max 16 tasks per target\n[ATTEMPT] target ${['10.0.0.','192.168.0.'][Math.floor(Math.random()*2)]}${Math.floor(Math.random()*255)}\ndemo mode — no real targets are attacked from this site.`,
+  sqlmap: () => `sqlmap/1.8 — automatic SQL injection tool\n[!] legal disclaimer: for authorized testing only.\ndemo mode — this terminal is decorative, no requests leave your browser.`,
+  msfconsole: () => `      =[ metasploit v6.4 ]\n+ -- --=[ 2400+ exploits | 1200+ payloads ]\n\nmsf6 > demo mode — full framework not loaded in a portfolio site :)`,
+  aircrack: () => `Aircrack-ng 1.7\nReading packets... done.\ndemo mode — no wireless interface available in-browser.`,
 };
 
 async function executeCommand(){
@@ -943,11 +1002,11 @@ Y$$.    \`.\`"Y$$$$P"'
     case 'date': pRes.textContent = new Date().toString(); terminalBody.appendChild(pRes); break;
     case 'history': pRes.textContent = cmdHistory.length ? cmdHistory.join('\n') : '(no commands yet)'; terminalBody.appendChild(pRes); break;
     case 'man':
-      pRes.textContent = arg ? `${arg}(1) â€” no manual entry, but try running it, it probably works.` : 'usage: man <command>';
+      pRes.textContent = arg ? `${arg}(1) — no manual entry, but try running it, it probably works.` : 'usage: man <command>';
       terminalBody.appendChild(pRes); break;
 
     // ---- network ----
-    case 'ping': terminalBody.appendChild(pRes); await typeLine(pRes, `pong! ${arg || 'localhost'} â€” latency: ${(Math.random()*20+8).toFixed(1)}ms`); break;
+    case 'ping': terminalBody.appendChild(pRes); await typeLine(pRes, `pong! ${arg || 'localhost'} — latency: ${(Math.random()*20+8).toFixed(1)}ms`); break;
     case 'nmap': terminalBody.appendChild(pre(toolBanner.nmap(arg))); break;
     case 'netstat': terminalBody.appendChild(pre('Proto  Local Address       State\ntcp    0.0.0.0:22          LISTEN\ntcp    0.0.0.0:443         ESTABLISHED')); break;
 
@@ -958,13 +1017,13 @@ Y$$.    \`.\`"Y$$$$P"'
     case 'aircrack': case 'aircrack-ng': terminalBody.appendChild(pre(toolBanner.aircrack())); break;
 
     // ---- fun ----
-    case 'sudo': triggerGlitch(); terminalBody.appendChild(pRes); await typeLine(pRes, 'nice try. permission denied â€” but I like the confidence.'); break;
+    case 'sudo': triggerGlitch(); terminalBody.appendChild(pRes); await typeLine(pRes, 'nice try. permission denied — but I like the confidence.'); break;
     case 'hack':
       terminalBody.appendChild(pRes);
       pRes.textContent = 'Initiating breach sequence';
       for(let i=0;i<3;i++){ await new Promise(r=>setTimeout(r,300)); pRes.textContent += '.'; }
       await new Promise(r=>setTimeout(r,300));
-      pRes.textContent = 'access denied â€” this machine only hacks rÃ©sumÃ©s. try the konami code instead ðŸ˜‰';
+      pRes.textContent = 'access denied — this machine only hacks résumés. try the konami code instead 😉';
       break;
     case 'matrix':
       matrixColor = matrixColor === '#00ffcc' ? '#ff00ff' : '#00ffcc';
@@ -1163,6 +1222,34 @@ if('IntersectionObserver' in window){
   }, {threshold:0.1});
   document.querySelectorAll('#hero,#about,#skills,#goals,#terminal').forEach(section => traceObserver.observe(section));
 }
+
+// ===== Hero photo + Cyber Lab =====
+(function(){
+  const $=id=>document.getElementById(id);
+  const src=$('portrait-photo'), hero=$('hero-photo');
+  const sync=()=>hero.src=src.src; sync();
+  new MutationObserver(sync).observe(src,{attributes:true,attributeFilter:['src']});
+  $('lab-pass').addEventListener('input',e=>{
+    const v=e.target.value; let pool=0;
+    if(/[a-z]/.test(v))pool+=26; if(/[A-Z]/.test(v))pool+=26; if(/\d/.test(v))pool+=10; if(/[^a-zA-Z\d]/.test(v))pool+=33;
+    let bits=v?Math.round(v.length*Math.log2(pool)):0;
+    if(/^(.)\1+$/.test(v)||/password|qwerty|12345|admin/i.test(v)) bits=Math.min(bits,15);
+    const [label,color]=bits<40?['WEAK','#ff3b5c']:bits<65?['OKAY','#ffb020']:bits<90?['STRONG','#00ffcc']:['VERY STRONG','#00ff66'];
+    $('lab-bar').style.width=Math.min(100,bits)+'%'; $('lab-bar').style.background=color;
+    $('lab-pass-out').textContent=v?label+' · ~'+bits+' bits · '+v.length+' characters':'waiting for input...';
+  });
+  let run=0;
+  $('lab-hash').addEventListener('input',async e=>{
+    const id=++run,v=e.target.value,out=$('lab-hash-out');
+    if(!v){out.textContent='waiting for input...';return;}
+    if(!crypto.subtle){out.textContent='Hashing needs https:// or a local file.';return;}
+    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    if(id===run) out.textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  });
+  const c=()=>{const k=+$('lab-shift').value;
+    $('lab-caesar-out').textContent='shift '+k+' → '+$('lab-caesar').value.replace(/[a-z]/gi,ch=>{const b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+k)%26+b);});};
+  $('lab-caesar').addEventListener('input',c); $('lab-shift').addEventListener('input',c); c();
+})();
 </script>
 </body>
 </html>
